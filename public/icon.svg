@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F734F" />
+      <stop offset="55%" stop-color="#17875C" />
+      <stop offset="100%" stop-color="#23A070" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E3A1" />
+      <stop offset="50%" stop-color="#F2D06B" />
+      <stop offset="100%" stop-color="#C8961E" />
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#F2D06B" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0F734F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded App Tile Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#glow)" />
+
+  <!-- Subtle Gold Inner Frame -->
+  <rect
+    x="26"
+    y="26"
+    width="460"
+    height="460"
+    rx="92"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="6"
+    stroke-opacity="0.55"
+  />
+
+  <!-- Crescent Moon & Star (Upper Center) -->
+  <path
+    d="M276 92c-38 7-67 41-67 81 0 46 37 83 83 83 18 0 35-6 48-16-14 26-41 44-73 44-46 0-83-37-83-83 0-49 41-88 92-109z"
+    fill="url(#gold)"
+  />
+  <polygon
+    points="318,128 325,146 344,147 329,159 334,178 318,167 302,178 307,159 292,147 311,146"
+    fill="#FFF9EA"
+  />
+
+  <!-- Open Kitab / Book -->
+  <path
+    d="M112 316c0-18 14-30 34-30 38 0 78 12 110 34 32-22 72-34 110-34 20 0 34 12 34 30v88c0 12-10 22-22 22-39 0-81 10-112 31-6 4-14 4-20 0-31-21-73-31-112-31-12 0-22-10-22-22v-88z"
+    fill="#FFF9EA"
+  />
+  <!-- Book Spine & Page Lines -->
+  <path d="M256 320v134" stroke="#0F734F" stroke-width="6" stroke-linecap="round" />
+  <path
+    d="M144 330c28 3 58 11 84 24M144 358c28 3 58 11 84 24M144 386c28 3 58 11 84 24"
+    stroke="#0F734F"
+    stroke-opacity="0.45"
+    stroke-width="7"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M368 330c-28 3-58 11-84 24M368 358c-28 3-58 11-84 24M368 386c-28 3-58 11-84 24"
+    stroke="#0F734F"
+    stroke-opacity="0.45"
+    stroke-width="7"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Gold Bookmark Ribbon -->
+  <path d="M244 326h24v64l-12-10-12 10z" fill="url(#gold)" />
+</svg>

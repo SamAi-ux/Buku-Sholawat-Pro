@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { MosqueDomeIcon, MosqueSilhouette } from './components/Icons';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAControls';
 import { ScanBookReader } from './components/ScanBookReader';
 import { SholawatReader } from './components/SholawatReader';
 import {
@@ -50,13 +51,34 @@ interface StoredSession {
   lastActiveAt: number;
 }
 
+const PREFS_STORAGE_KEY = 'buku_sholawat_prefs_v1';
+
+function loadStoredPrefs(): {
+  darkMode?: boolean;
+  cityIndex?: number;
+  favoriteIds?: string[];
+  joinedEventIds?: string[];
+  memberName?: string;
+  communityName?: string;
+  communityScope?: string;
+} {
+  try {
+    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const initialPrefs = useMemo(() => loadStoredPrefs(), []);
+
+  const [darkMode, setDarkMode] = useState<boolean>(initialPrefs.darkMode ?? false);
   const [activeTab, setActiveTab] = useState<BottomTab>('beranda');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('');
   const [collections, setCollections] = useState<CollectionMeta[]>(INITIAL_COLLECTIONS);
-  const [cityIndex, setCityIndex] = useState(0);
+  const [cityIndex, setCityIndex] = useState<number>(initialPrefs.cityIndex ?? 0);
 
   // Community PIN & 30-day session state
   const [communityLoggedIn, setCommunityLoggedIn] = useState<boolean>(false);
@@ -77,16 +99,21 @@ export default function App() {
   const [desktopPane, setDesktopPane] = useState<DesktopPaneMode>('book');
 
   // Community & Favorites state
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([
-    'nariyah',
-    'qomarun',
-    'wirid-setelah-sholat',
-  ]);
-  const [joinedEventIds, setJoinedEventIds] = useState<string[]>(['ev-1']);
-  const [memberName, setMemberName] = useState('Umar Abdullah');
-  const [communityName, setCommunityName] = useState('Al-Hidayah');
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(
+    initialPrefs.favoriteIds ?? ['nariyah', 'qomarun', 'wirid-setelah-sholat']
+  );
+  const [joinedEventIds, setJoinedEventIds] = useState<string[]>(
+    initialPrefs.joinedEventIds ?? ['ev-1']
+  );
+  const [memberName, setMemberName] = useState(
+    initialPrefs.memberName ?? 'Umar Abdullah'
+  );
+  const [communityName, setCommunityName] = useState(
+    initialPrefs.communityName ?? 'Al-Hidayah'
+  );
   const [communityScope, setCommunityScope] = useState(
-    'Majelis Sholawat Al-Hidayah · Wonokromo, Surabaya'
+    initialPrefs.communityScope ??
+      'Majelis Sholawat Al-Hidayah · Wonokromo, Surabaya'
   );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -153,6 +180,33 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        PREFS_STORAGE_KEY,
+        JSON.stringify({
+          darkMode,
+          cityIndex,
+          favoriteIds,
+          joinedEventIds,
+          memberName,
+          communityName,
+          communityScope,
+        })
+      );
+    } catch {
+      // Ignore storage error
+    }
+  }, [
+    darkMode,
+    cityIndex,
+    favoriteIds,
+    joinedEventIds,
+    memberName,
+    communityName,
+    communityScope,
+  ]);
 
   const handleCommunityPinSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -331,6 +385,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFF9EA] dark:bg-[#091812] text-[#2F4F4F] dark:text-[#EAE4D3] transition-colors duration-200">
+      <OfflineIndicator />
       {/* Main Responsive Shell */}
       <div className="lg:max-w-6xl lg:mx-auto lg:px-6 lg:py-6 lg:grid lg:grid-cols-12 lg:gap-7 lg:items-start">
         {/* LEFT COLUMN (9:16 Mobile App Frame on Desktop / Full Viewport on Mobile) */}
@@ -537,6 +592,8 @@ export default function App() {
                         </>
                       )}
                     </section>
+
+                    <PWAInstallButton variant="banner" />
 
                     {/* 3. KOLOM PENCARIAN */}
                     <section aria-label="Pencarian Sholawat">
@@ -1059,6 +1116,8 @@ export default function App() {
                   Teks &amp; Tasbih
                 </button>
               </div>
+
+              <PWAInstallButton variant="compact" />
 
               <a
                 href="/Buku-Sholawat-Versi-Komunitas-Offline.html"

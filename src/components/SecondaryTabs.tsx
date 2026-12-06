@@ -22,6 +22,7 @@ import {
   Trash2,
   Download,
 } from 'lucide-react';
+import { PWAInstallButton } from './PWAControls';
 import {
   YASIN_TAHLIL_SECTIONS,
   MajelisEvent,
@@ -708,6 +709,8 @@ export function ProfilTab({
           </div>
           <Settings className="w-4 h-4 text-[#93A39B]" />
         </button>
+
+        <PWAInstallButton variant="card" />
 
         {/* Unduh HTML Offline */}
         <a
