@@ -1,0 +1,6 @@
+{
+  "name": "Buku Sholawat — Versi Komunitas",
+  "description": "Aplikasi Islami minimalis modern untuk majelis dan komunitas sholawat, lengkap dengan koleksi sholawat, wirid harian, Yasin & Tahlil, dan jadwal sholat real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
